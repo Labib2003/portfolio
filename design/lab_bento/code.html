@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&amp;family=Hanken+Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#25293c",
+                    "surface-container": "#1a1f31",
+                    "on-primary-fixed": "#09154c",
+                    "on-tertiary": "#003062",
+                    "surface-dim": "#0e1224",
+                    "on-tertiary-fixed-variant": "#0e4685",
+                    "secondary": "#87d5c8",
+                    "secondary-fixed-dim": "#87d5c8",
+                    "surface-container-lowest": "#090d1f",
+                    "inverse-on-surface": "#2b2f43",
+                    "surface-container-low": "#161b2d",
+                    "secondary-fixed": "#a3f1e4",
+                    "on-background": "#dee1fb",
+                    "secondary-container": "#02655b",
+                    "on-tertiary-container": "#1c4f8f",
+                    "on-surface": "#dee1fb",
+                    "on-error": "#690005",
+                    "surface": "#0e1224",
+                    "on-primary": "#212c62",
+                    "outline": "#90909a",
+                    "primary": "#d8dbff",
+                    "surface-variant": "#303447",
+                    "inverse-primary": "#505b93",
+                    "surface-tint": "#bac3ff",
+                    "on-primary-fixed-variant": "#38437a",
+                    "error": "#ffb4ab",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#a0c3ff",
+                    "on-secondary-fixed": "#00201c",
+                    "on-secondary": "#003731",
+                    "tertiary-fixed-dim": "#a8c8ff",
+                    "tertiary-fixed": "#d5e3ff",
+                    "primary-fixed": "#dee0ff",
+                    "inverse-surface": "#dee1fb",
+                    "outline-variant": "#45464f",
+                    "on-surface-variant": "#c6c5d1",
+                    "on-tertiary-fixed": "#001b3c",
+                    "surface-bright": "#34384c",
+                    "primary-fixed-dim": "#bac3ff",
+                    "tertiary": "#cedeff",
+                    "background": "#0e1224",
+                    "on-primary-container": "#414b83",
+                    "surface-container-highest": "#303447",
+                    "on-secondary-container": "#91dfd2",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#b4befe",
+                    "on-secondary-fixed-variant": "#005048"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "margin": "32px",
+                    "xl": "48px",
+                    "md": "16px",
+                    "gutter": "20px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "sm": "8px"
+            },
+            "fontFamily": {
+                    "label-md": ["JetBrains Mono"],
+                    "headline-lg": ["JetBrains Mono"],
+                    "body-lg": ["JetBrains Mono"],
+                    "code-sm": ["JetBrains Mono"],
+                    "body-md": ["JetBrains Mono"],
+                    "headline-md": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "code-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glow-primary {
+            text-shadow: 0 0 10px rgba(216, 219, 255, 0.4);
+        }
+        .glow-secondary {
+            box-shadow: 0 0 15px rgba(135, 213, 200, 0.2);
+        }
+        .scanlines {
+            background: linear-gradient(
+                rgba(14, 18, 36, 0) 50%,
+                rgba(0, 0, 0, 0.15) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(216, 219, 255, 0.01),
+                rgba(135, 213, 200, 0.01),
+                rgba(206, 222, 255, 0.01)
+            );
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+        .ascii-border {
+            border-image: url("data:image/svg+xml,%3csvg width='10' height='10' viewBox='0 0 10 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M1 1H9V9H1V1Z' stroke='%2345464f' stroke-width='0.5'/%3e%3c/svg%3e") 1 repeat;
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .cool-tone-filter {
+            filter: grayscale(80%) brightness(0.7) sepia(5%) hue-rotate(200deg) saturate(120%) contrast(1.1);
+        }
+        .max-w-container-max {
+            max-width: 1100px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Global Scanline Overlay -->
+<div class="fixed inset-0 z-50 scanlines opacity-30"></div>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-background/95 backdrop-blur-sm border-b border-outline-variant h-[64px]">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary" data-weight="fill">terminal</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary glow-primary tracking-tight">PORT-CLI v2.0.4</h1>
+</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md uppercase tracking-widest text-outline hover:text-secondary-fixed transition-colors duration-150 cursor-crosshair" href="~/home">~/home</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-primary font-bold border-b border-primary pb-1" href="~/lab">~/lab</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-outline hover:text-secondary-fixed transition-colors duration-150 cursor-crosshair" href="~/log">~/log</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-outline hover:text-secondary-fixed transition-colors duration-150 cursor-crosshair" href="~/explore">~/explore</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-outline hover:text-secondary-fixed transition-colors duration-150 cursor-crosshair" href="~/connect">~/connect</a>
+</nav>
+<div class="flex gap-sm">
+<button class="p-xs text-primary/80 hover:text-primary transition-colors"><span class="material-symbols-outlined">terminal</span></button>
+<button class="p-xs text-primary/80 hover:text-primary transition-colors"><span class="material-symbols-outlined">mail</span></button>
+</div>
+</div>
+</header>
+<main class="pt-[64px] pb-xl min-h-screen max-w-container-max mx-auto px-gutter">
+<!-- System Header (Cold Terminal Style) -->
+<section class="py-xl border-b border-outline-variant mb-xl">
+<div class="flex flex-col gap-xs">
+<div class="flex items-center gap-sm font-label-md text-tertiary-fixed text-label-md uppercase">
+<span>PATH: /ROOT/LAB/KNOWLEDGE_BASE</span>
+<span class="w-2 h-4 bg-tertiary-fixed cursor-blink"></span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase mt-sm tracking-tight">Technical Repository</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+                    Documentation of R&amp;D efforts, architectural patterns, and low-level engineering snippets across Avionics, ROS, and Distributed Systems.
+                </p>
+</div>
+</section>
+<!-- Bento Grid: Blogs & Code Snippets -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Featured Blog: System Design -->
+<div class="md:col-span-8 group relative bg-surface-container-lowest border border-outline-variant hover:border-secondary-fixed transition-all p-md flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary-fixed uppercase">BLOG // ARCHITECTURE</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-xs uppercase">Scalable Avionics Bus Systems</h3>
+</div>
+<span class="border border-outline-variant px-sm py-xs font-label-md text-label-md text-outline">2024.05.12</span>
+</div>
+<div class="aspect-video bg-background border border-outline-variant overflow-hidden relative">
+<img alt="Avionics architecture diagram" class="w-full h-full object-cover cool-tone-filter group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZffGWDd6tGINyCarY86MF1T-bxKsRMtU-Sd3m13xO6Q986POlXtXswM1AnofD6_9X8cbiPmTTiNPAbmnucB4cT-tMhoUMGdojYb9Uh9uh5ZZmlj06nDtT1PZeybDhrON1V6HoakNVDiEvzjoypSShUotpSpUcOgfNdXdULb-iVZFyzoygEu6FSgxuyQHALhH-aPuq83Uf8ynSTlqMP56f_HtQBYZBqzspmtMzJvl0WtJWew9kO6LPbS3nSzkmPJ31S-VD7WspyIQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4 font-label-md text-label-md text-primary">CORE_SYNC_PROTOCOL.PDF</div>
+</div>
+<p class="font-body-md text-on-surface-variant">
+                    Deep dive into deterministic message routing for high-reliability flight control systems. Analyzing latency overhead in redundant CAN-FD configurations vs traditional ARINC 429.
+                </p>
+<div class="mt-auto flex gap-md">
+<button class="flex-1 py-sm border border-secondary-fixed/50 text-secondary-fixed font-label-md text-label-md hover:bg-secondary-fixed hover:text-on-secondary transition-all">READ_LOGS</button>
+<button class="flex-1 py-sm border border-outline-variant text-outline hover:text-on-surface transition-all">SOURCE_REF</button>
+</div>
+</div>
+<!-- Snippet: ROS Node Lifecycle -->
+<div class="md:col-span-4 group bg-surface-container-low border border-outline-variant p-md flex flex-col gap-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-tertiary-fixed uppercase">SNIPPET // ROS2</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-xs">Lifecycle Node Mgr</h3>
+</div>
+<div class="bg-surface-dim p-sm border border-outline-variant font-label-md text-[11px] leading-tight overflow-x-auto text-primary/70">
+<pre><code>class NavManager(Node):
+  def __init__(self):
+    super().__init__('nav_mgr')
+    self.state = 'UNCONFIGURED'
+    
+  def on_configure(self, state):
+    self.get_logger().info("Init...")
+    return TransitionCallbackReturn.SUCCESS</code></pre>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">
+                    Robust management of managed nodes for critical robotic subsystems.
+                </p>
+<button class="mt-auto py-sm border border-primary/50 text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all">CP_CLIPBOARD</button>
+</div>
+<!-- Snippet: Avionics CRC -->
+<div class="md:col-span-4 group bg-surface-container-low border border-outline-variant p-md flex flex-col gap-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-tertiary-fixed uppercase">SNIPPET // C++</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-xs">CRC-32 Hardware</h3>
+</div>
+<div class="bg-surface-dim p-sm border border-outline-variant font-label-md text-[11px] leading-tight overflow-x-auto text-primary/70">
+<pre><code>uint32_t calculate_crc(uint8_t *data) {
+  CRC-&gt;DR = 0xFFFFFFFF;
+  for(int i=0; i&lt;LEN; i++) {
+    CRC-&gt;DR = data[i];
+  }
+  return CRC-&gt;DR;
+}</code></pre>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">
+                    Optimized hardware-level checksum validation for telemetry packets.
+                </p>
+<button class="mt-auto py-sm border border-primary/50 text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all">OPEN_MODULE</button>
+</div>
+<!-- Blog: System Design - Microkernels -->
+<div class="md:col-span-8 group bg-surface-container-lowest border border-outline-variant p-md grid md:grid-cols-2 gap-md hover:border-secondary-fixed transition-colors">
+<div class="flex flex-col gap-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-secondary-fixed uppercase">BLOG // KERNEL</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-xs uppercase">Microkernel Isolation</h3>
+</div>
+<p class="font-body-md text-on-surface-variant">
+                        Evaluating the security benefits of Capability-based addressing in seL4 for avionics safety-critical tasks.
+                    </p>
+<div class="mt-auto space-y-sm">
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 bg-primary"></div>
+<span class="font-label-md text-[10px] text-outline uppercase">Domain: Security</span>
+</div>
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 bg-secondary-fixed"></div>
+<span class="font-label-md text-[10px] text-outline uppercase">Stack: L4/Microkernel</span>
+</div>
+</div>
+</div>
+<div class="relative bg-background border border-outline-variant overflow-hidden group">
+<img alt="Kernel architecture visualization" class="w-full h-full object-cover opacity-40 group-hover:opacity-70 transition-opacity cool-tone-filter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3Bi5Tn97_svjxfCxmQspgoTmE-grYfRl1AjYyMvMk0WADyvTAMhvjzFKnYZBTsw7gnvG89PV9rjvXfB5D8lEmt54PqLEMt1xDEWXps_jmynCgdlStCRluhebR6EEY_JM9EF0ON1c7DkirUG0rLR5trenlcitJ7UyRTmmpibnCY1y48lCH20CeGKWSRj374FqCC-NKpD_G1isQlL9aUl-_uDFyciaJCmj0niqs4IAhgPClHdJ0EhDS_nJWD6dZMMe1xLkrissAHGM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4 font-label-md text-[10px] text-primary uppercase">Thread_Isolation_Report</div>
+</div>
+</div>
+<!-- Snippet: ROS TF2 -->
+<div class="md:col-span-4 group bg-surface-container-low border border-outline-variant p-md flex flex-col gap-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-tertiary-fixed uppercase">SNIPPET // ROS2</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-xs">TF2 Buffer Lookup</h3>
+</div>
+<div class="bg-surface-dim p-sm border border-outline-variant font-label-md text-[11px] leading-tight overflow-x-auto text-primary/70">
+<pre><code>t = tf_buffer.lookup_transform(
+    'base_link', 
+    'camera_frame',
+    rclpy.time.Time()
+)</code></pre>
+</div>
+<button class="mt-auto py-sm border border-primary/50 text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all">CP_CLIPBOARD</button>
+</div>
+<!-- Blog: Avionics - Sensor Fusion -->
+<div class="md:col-span-8 group bg-surface-container-lowest border border-outline-variant p-md flex flex-col md:flex-row gap-md hover:border-secondary-fixed transition-colors">
+<div class="w-full md:w-1/3 bg-background border border-outline-variant overflow-hidden">
+<img alt="Sensor fusion visualization" class="w-full h-full object-cover cool-tone-filter group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA43DvgyOHURir_H9W11szAGmbEmRKwKbKpaeHHHjMnfPfEucDHn6BiAa-B7Oo_UHWsnHZ2YAzo4YaDSdRUiGEzF8ffnwj-cQ257fhbhpo-4XpC2Y4mNvApLjzMDEgY_4TqgDieT7ljX2pBkaqUm_u37r5wWF2fmE9Xr9crL5YVADTkFHizH5E8GMGtm_lpKEykUknZdLlnXNoof0V-HGR1NyydvGBseoUKUUvaU98dGXvFewGXYUqDgQukXUGzCRAgsfw1tpL4BZo"/>
+</div>
+<div class="flex flex-col flex-1 gap-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-secondary-fixed uppercase">BLOG // SENSOR FUSION</span>
+<span class="font-label-md text-label-md text-outline">2024.03.20</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">EKF for UAV Navigation</h3>
+<p class="font-body-md text-on-surface-variant text-sm">
+                        Implementation details for an Extended Kalman Filter integrating IMU, GPS, and Barometric pressure for stable hovering in turbulent environments.
+                    </p>
+<div class="mt-auto">
+<button class="text-primary font-label-md text-label-md hover:underline decoration-primary/40 underline-offset-4">READ_FULL_ANALYSIS</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Terminal Output Section (Footer UI) -->
+<section class="mt-xl p-md bg-surface-container-low border border-outline-variant font-label-md">
+<div class="flex items-center justify-between mb-sm border-b border-outline-variant pb-xs">
+<span class="text-label-md text-outline">SYSTEM_OUTPUT.LOG</span>
+<span class="material-symbols-outlined text-sm text-outline">close</span>
+</div>
+<div class="text-[12px] space-y-1">
+<p class="text-secondary-fixed">[OK] Scanning knowledge_base/repository...</p>
+<p class="text-on-surface-variant">[INFO] 3 Blogs and 4 Snippets loaded into index.</p>
+<p class="text-on-surface-variant">[INFO] All systems operational in LAB_CLUSTER_01</p>
+<div class="flex items-center gap-sm mt-md">
+<span class="text-primary">&gt;</span>
+<span class="text-on-surface">LAB_SEARCH --query="ROS Avionics" --format=bento</span>
+<span class="w-2 h-4 bg-primary cursor-blink ml-1"></span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-gutter py-md max-w-container-max mx-auto gap-sm">
+<div class="flex items-center gap-md">
+<span class="font-label-md text-primary text-label-md">PORTFOLIO_BUILD_v2024</span>
+<span class="text-outline-variant font-label-md text-label-md">ROOT@KERNEL-PANIC:~$</span>
+</div>
+<div class="flex gap-lg">
+<a class="font-label-md text-label-md text-secondary-fixed hover:text-secondary hover:underline transition-all cursor-pointer" href="./README.md">./README.md</a>
+<a class="font-label-md text-label-md text-secondary-fixed hover:text-secondary hover:underline transition-all cursor-pointer" href="./LICENSE.txt">./LICENSE.txt</a>
+<a class="font-label-md text-label-md text-secondary-fixed hover:text-secondary hover:underline transition-all cursor-pointer" href="./SITEMAP.xml">./SITEMAP.xml</a>
+</div>
+</div>
+</footer>
+</body></html>

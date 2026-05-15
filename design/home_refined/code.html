@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ROOT@PORTFOLIO:~</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "error": "#ffb4ab",
+                "error-container": "#93000a",
+                "tertiary-container": "#a0c3ff",
+                "on-secondary-fixed": "#00201c",
+                "on-secondary": "#003731",
+                "tertiary-fixed-dim": "#a8c8ff",
+                "tertiary-fixed": "#d5e3ff",
+                "primary-fixed": "#dee0ff",
+                "inverse-surface": "#dee1fb",
+                "outline-variant": "#45464f",
+                "on-surface-variant": "#c6c5d1",
+                "on-tertiary-fixed": "#001b3c",
+                "surface-bright": "#34384c",
+                "primary-fixed-dim": "#bac3ff",
+                "tertiary": "#cedeff",
+                "background": "#0e1224",
+                "on-primary-container": "#414b83",
+                "surface-container-highest": "#303447",
+                "on-secondary-container": "#91dfd2",
+                "on-error-container": "#ffdad6",
+                "primary-container": "#b4befe",
+                "on-secondary-fixed-variant": "#005048",
+                "surface-container-high": "#25293c",
+                "surface-container": "#1a1f31",
+                "on-primary-fixed": "#09154c",
+                "on-tertiary": "#003062",
+                "surface-dim": "#0e1224",
+                "on-tertiary-fixed-variant": "#0e4685",
+                "secondary": "#87d5c8",
+                "secondary-fixed-dim": "#87d5c8",
+                "surface-container-lowest": "#090d1f",
+                "inverse-on-surface": "#2b2f43",
+                "surface-container-low": "#161b2d",
+                "secondary-fixed": "#a3f1e4",
+                "on-background": "#dee1fb",
+                "secondary-container": "#02655b",
+                "on-tertiary-container": "#1c4f8f",
+                "on-surface": "#dee1fb",
+                "on-error": "#690005",
+                "surface": "#0e1224",
+                "on-primary": "#212c62",
+                "outline": "#90909a",
+                "primary": "#d8dbff",
+                "surface-variant": "#303447",
+                "inverse-primary": "#505b93",
+                "surface-tint": "#bac3ff",
+                "on-primary-fixed-variant": "#38437a"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+              },
+              "spacing": {
+                "sm": "8px",
+                "xs": "4px",
+                "base": "4px",
+                "gutter": "20px",
+                "xl": "48px",
+                "md": "16px",
+                "margin": "32px",
+                "lg": "24px"
+              },
+              "fontFamily": {
+                "code-sm": ["JetBrains Mono"],
+                "body-lg": ["JetBrains Mono"],
+                "label-md": ["JetBrains Mono"],
+                "headline-lg": ["JetBrains Mono"],
+                "headline-md": ["JetBrains Mono"],
+                "body-md": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                "code-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .terminal-blink::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            from, to { color: transparent; }
+            50% { color: #87d5c8; }
+        }
+        body {
+            background-color: #0e1224;
+            color: #dee1fb;
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="selection:bg-secondary/30">
+<!-- TopNavBar Navigation Shell -->
+<nav class="bg-background/80 backdrop-blur-lg docked full-width top-0 sticky border-b border-outline-variant z-50">
+<div class="flex justify-between items-center w-full px-gutter py-sm max-w-7xl mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-secondary">ROOT@PORTFOLIO:~</div>
+<div class="hidden md:flex gap-lg items-center font-code-sm text-code-sm">
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">~/home</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">~/lab</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">~/explore</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">~/connect</a>
+</div>
+<div class="flex gap-md text-secondary">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high/50 p-xs transition-all rounded-lg">code</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-high/50 p-xs transition-all rounded-lg">terminal</span>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-gutter py-xl space-y-xl">
+<!-- Hero / Boot Sequence -->
+<section class="min-h-fit flex flex-col justify-center">
+<div class="bg-surface-container rounded-lg border border-outline-variant overflow-hidden shadow-2xl">
+<div class="bg-surface-container-high px-md py-sm flex items-center justify-between border-b border-outline-variant">
+<div class="flex gap-xs">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<div class="w-3 h-3 rounded-full bg-secondary"></div>
+</div>
+<div class="font-code-sm text-on-surface-variant opacity-60">session — bash — 80x24</div>
+</div>
+<div class="p-lg font-code-sm text-code-sm space-y-md">
+<div class="flex gap-sm">
+<span class="text-secondary">guest@portfolio:~$</span>
+<span class="terminal-blink">whoami</span>
+</div>
+<div class="text-on-surface-variant leading-relaxed">
+                        [SYSTEM]: ACCESS GRANTED<br/>
+                        [IDENT]: SENIOR BACKEND ARCHITECT<br/>
+                        [LOC]: CLOUD_NATIVE_INFRASTRUCTURE<br/>
+                        [OBJECTIVE]: ARCHITECTING SCALABLE, FAULT-TOLERANT SYSTEMS.
+                    </div>
+<div class="pt-lg space-y-md">
+<h1 class="font-headline-lg text-headline-lg text-primary">Senior Backend Architect</h1>
+<p class="max-w-3xl text-body-lg font-body-lg text-on-surface-variant">
+                            Specializing in high-throughput distributed systems and cloud infrastructure. Converting complex business requirements into elegant, resilient codebases.
+                        </p>
+</div>
+<div class="flex flex-wrap gap-md pt-md">
+<button class="bg-primary-container text-on-primary-container font-bold px-lg py-md rounded transition-all active:opacity-80 hover:scale-105 hover:shadow-[0_0_20px_rgba(180,190,254,0.4)] flex items-center gap-sm">
+<span class="material-symbols-outlined">download</span>
+                            DOWNLOAD RESUME
+                        </button>
+<button class="border border-secondary text-secondary font-bold px-lg py-md rounded transition-all hover:bg-secondary/10 hover:shadow-[0_0_15px_rgba(135,213,200,0.2)] flex items-center gap-sm">
+<span class="material-symbols-outlined">terminal</span>
+                            ESTABLISH CONNECTION
+                        </button>
+<button class="border border-outline-variant text-on-surface-variant font-bold px-lg py-md rounded transition-all hover:bg-surface-container-high flex items-center gap-sm">
+<span class="material-symbols-outlined">biotech</span>
+                            EXPLORE LABS
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3-Column Content Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-xl">
+<!-- Left Column: Core Expertise (1/3) -->
+<section class="space-y-lg lg:sticky lg:top-24 h-fit">
+<div class="flex items-center gap-md">
+<span class="text-secondary font-bold">01.</span>
+<h2 class="font-headline-md text-headline-md text-primary">CORE_EXPERTISE</h2>
+<div class="h-px bg-outline-variant flex-grow lg:hidden"></div>
+</div>
+<div class="space-y-md">
+<!-- Node.js -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl hover:border-secondary transition-all group">
+<div class="bg-secondary-container/20 text-secondary w-fit p-sm rounded-lg mb-md">
+<span class="material-symbols-outlined">javascript</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Node.js Runtime</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Event-driven, non-blocking architectures with TypeScript.</p>
+</div>
+<!-- Rust -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl hover:border-secondary transition-all">
+<div class="bg-error-container/20 text-error w-fit p-sm rounded-lg mb-md">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Rust</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Memory safety for high-performance critical path services.</p>
+</div>
+<!-- AWS -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl hover:border-secondary transition-all">
+<div class="bg-tertiary-container/10 text-tertiary w-fit p-sm rounded-lg mb-md">
+<span class="material-symbols-outlined">cloud</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">AWS Cloud</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Serverless and containerized enterprise solutions.</p>
+</div>
+<!-- Docker -->
+<div class="bg-surface-container border border-outline-variant p-lg rounded-xl hover:border-secondary transition-all">
+<div class="bg-surface-container-high text-secondary w-fit p-sm rounded-lg mb-md">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">DevOps</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">K8s orchestration and zero-downtime CI/CD pipelines.</p>
+</div>
+</div>
+</section>
+<!-- Right Columns: Deployment Logs (2/3) -->
+<section class="lg:col-span-2 space-y-lg">
+<div class="flex items-center gap-md">
+<span class="text-secondary font-bold">02.</span>
+<h2 class="font-headline-md text-headline-md text-primary">DEPLOYMENT_LOGS</h2>
+<div class="h-px bg-outline-variant flex-grow"></div>
+</div>
+<div class="space-y-gutter">
+<!-- Exp Item 1 -->
+<div class="bg-surface-container-low border-l-4 border-secondary p-lg hover:bg-surface-container transition-all group">
+<div class="flex flex-col md:flex-row md:justify-between mb-sm gap-sm">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface group-hover:text-secondary transition-colors">Staff Software Engineer</h4>
+<p class="text-secondary font-code-sm text-code-sm">@ GLOBAL_FINTECH_CORP</p>
+</div>
+<div class="text-on-surface-variant font-code-sm text-code-sm bg-surface-container-high px-sm py-xs rounded h-fit self-start">
+                                2021 — PRESENT
+                            </div>
+</div>
+<ul class="space-y-sm text-on-surface-variant font-body-md text-body-md">
+<li class="flex gap-sm">
+<span class="text-secondary">&gt;&gt;</span>
+                                Architected a real-time transaction processing engine handling 50k+ requests per second.
+                            </li>
+<li class="flex gap-sm">
+<span class="text-secondary">&gt;&gt;</span>
+                                Reduced infrastructure costs by 40% through aggressive Lambda optimization and ARM64 migration.
+                            </li>
+<li class="flex gap-sm">
+<span class="text-secondary">&gt;&gt;</span>
+                                Mentored a team of 12 engineers on event-driven design patterns and distributed system observability.
+                            </li>
+</ul>
+</div>
+<!-- Exp Item 2 -->
+<div class="bg-surface-container-low border-l-4 border-outline p-lg hover:bg-surface-container transition-all group opacity-90">
+<div class="flex flex-col md:flex-row md:justify-between mb-sm gap-sm">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Senior Backend Developer</h4>
+<p class="text-secondary font-code-sm text-code-sm">@ DATA_STREAM_INC</p>
+</div>
+<div class="text-on-surface-variant font-code-sm text-code-sm bg-surface-container-high px-sm py-xs rounded h-fit self-start">
+                                2018 — 2021
+                            </div>
+</div>
+<ul class="space-y-sm text-on-surface-variant font-body-md text-body-md">
+<li class="flex gap-sm">
+<span class="text-secondary">&gt;&gt;</span>
+                                Led migration from monolithic architecture to a decoupled microservices ecosystem.
+                            </li>
+<li class="flex gap-sm">
+<span class="text-secondary">&gt;&gt;</span>
+                                Implemented event-sourcing patterns using Kafka for high-fidelity audit trails.
+                            </li>
+<li class="flex gap-sm">
+<span class="text-secondary">&gt;&gt;</span>
+                                Built custom middleware for automated API documentation and contract testing.
+                            </li>
+</ul>
+</div>
+<!-- Exp Item 3 -->
+<div class="bg-surface-container-low border-l-4 border-outline p-lg hover:bg-surface-container transition-all group opacity-80">
+<div class="flex flex-col md:flex-row md:justify-between mb-sm gap-sm">
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">Full Stack Engineer</h4>
+<p class="text-secondary font-code-sm text-code-sm">@ VELOCITY_STARTUP</p>
+</div>
+<div class="text-on-surface-variant font-code-sm text-code-sm bg-surface-container-high px-sm py-xs rounded h-fit self-start">
+                                2016 — 2018
+                            </div>
+</div>
+<ul class="space-y-sm text-on-surface-variant font-body-md text-body-md">
+<li class="flex gap-sm">
+<span class="text-secondary">&gt;&gt;</span>
+                                Developed core product features using React and Node.js for a 1M+ user base.
+                            </li>
+<li class="flex gap-sm">
+<span class="text-secondary">&gt;&gt;</span>
+                                Optimized database queries reducing page load times by 65%.
+                            </li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest full-width py-md border-t border-outline-variant mt-xl">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter w-full max-w-7xl mx-auto opacity-80 font-code-sm text-code-sm">
+<div class="text-on-surface-variant">SYS.STATUS: OPTIMAL | VER: 2.4.0-STABLE</div>
+<div class="flex gap-lg mt-sm md:mt-0">
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">LOGS</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">UPTIME</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">ENCRYPT</a>
+</div>
+<div class="text-secondary mt-sm md:mt-0">
+                © 2024 PORTFOLIO_KERNEL
+            </div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,102 @@
+// tailwind.config.ts
+import type { Config } from "tailwindcss";
+
+/**
+ * Tailwind configuration generated from design prototypes.
+ * Colors, spacing, radii, and fonts are extracted to match the UI exactly.
+ */
+const config: Config = {
+  darkMode: "class",
+  content: [
+    "./app/**/*.{js,ts,jsx,tsx}",
+    "./src/components/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        error: "#ffb4ab",
+        "error-container": "#93000a",
+        tertiary: "#cedeff",
+        "tertiary-container": "#a0c3ff",
+        "on-secondary-fixed": "#00201c",
+        "on-secondary": "#003731",
+        "tertiary-fixed-dim": "#a8c8ff",
+        "tertiary-fixed": "#d5e3ff",
+        "primary-fixed": "#dee0ff",
+        "inverse-surface": "#dee1fb",
+        "outline-variant": "#45464f",
+        "on-surface-variant": "#c6c5d1",
+        "on-tertiary-fixed": "#001b3c",
+        "surface-bright": "#34384c",
+        "primary-fixed-dim": "#bac3ff",
+        "background": "#0e1224",
+        "on-primary-container": "#414b83",
+        "surface-container-highest": "#303447",
+        "on-secondary-container": "#91dfd2",
+        "on-error-container": "#ffdad6",
+        "primary-container": "#b4befe",
+        "on-secondary-fixed-variant": "#005048",
+        "surface-container-high": "#25293c",
+        "surface-container": "#1a1f31",
+        "on-primary-fixed": "#09154c",
+        "on-tertiary": "#003062",
+        "surface-dim": "#0e1224",
+        "on-tertiary-fixed-variant": "#0e4685",
+        secondary: "#87d5c8",
+        "secondary-fixed-dim": "#87d5c8",
+        "surface-container-lowest": "#090d1f",
+        "inverse-on-surface": "#2b2f43",
+        "surface-container-low": "#161b2d",
+        "secondary-fixed": "#a3f1e4",
+        "on-background": "#dee1fb",
+        "secondary-container": "#02655b",
+        "on-tertiary-container": "#1c4f8f",
+        "on-surface": "#dee1fb",
+        "on-error": "#690005",
+        surface: "#0e1224",
+        "on-primary": "#212c62",
+        outline: "#90909a",
+        primary: "#d8dbff",
+        "surface-variant": "#303447",
+        "inverse-primary": "#505b93",
+        "surface-tint": "#bac3ff",
+        "on-primary-fixed-variant": "#38437a",
+      },
+      borderRadius: {
+        DEFAULT: "0.125rem",
+        lg: "0.25rem",
+        xl: "0.5rem",
+        full: "0.75rem",
+      },
+      spacing: {
+        sm: "8px",
+        xs: "4px",
+        base: "4px",
+        gutter: "20px",
+        xl: "48px",
+        md: "16px",
+        margin: "32px",
+        lg: "24px",
+      },
+      fontFamily: {
+        "code-sm": ["JetBrains Mono", "monospace"],
+        "body-lg": ["JetBrains Mono", "monospace"],
+        "label-md": ["JetBrains Mono", "monospace"],
+        "headline-lg": ["JetBrains Mono", "monospace"],
+        "headline-md": "JetBrains Mono",
+        "body-md": ["JetBrains Mono", "monospace"],
+      },
+      fontSize: {
+        "code-sm": ["13px", { lineHeight: "1.4", fontWeight: "400" }],
+        "body-lg": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+        "label-md": ["12px", { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" }],
+        "headline-lg": ["32px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+        "body-md": ["14px", { lineHeight: "1.5", fontWeight: "400" }],
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

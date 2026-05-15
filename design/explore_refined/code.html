@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "error": "#ffb4ab",
+                  "error-container": "#93000a",
+                  "tertiary-container": "#a0c3ff",
+                  "on-secondary-fixed": "#00201c",
+                  "on-secondary": "#003731",
+                  "tertiary-fixed-dim": "#a8c8ff",
+                  "tertiary-fixed": "#d5e3ff",
+                  "primary-fixed": "#dee0ff",
+                  "inverse-surface": "#dee1fb",
+                  "outline-variant": "#45464f",
+                  "on-surface-variant": "#c6c5d1",
+                  "on-tertiary-fixed": "#001b3c",
+                  "surface-bright": "#34384c",
+                  "primary-fixed-dim": "#bac3ff",
+                  "tertiary": "#cedeff",
+                  "background": "#0e1224",
+                  "on-primary-container": "#414b83",
+                  "surface-container-highest": "#303447",
+                  "on-secondary-container": "#91dfd2",
+                  "on-error-container": "#ffdad6",
+                  "primary-container": "#b4befe",
+                  "on-secondary-fixed-variant": "#005048",
+                  "surface-container-high": "#25293c",
+                  "surface-container": "#1a1f31",
+                  "on-primary-fixed": "#09154c",
+                  "on-tertiary": "#003062",
+                  "surface-dim": "#0e1224",
+                  "on-tertiary-fixed-variant": "#0e4685",
+                  "secondary": "#87d5c8",
+                  "secondary-fixed-dim": "#87d5c8",
+                  "surface-container-lowest": "#090d1f",
+                  "inverse-on-surface": "#2b2f43",
+                  "surface-container-low": "#161b2d",
+                  "secondary-fixed": "#a3f1e4",
+                  "on-background": "#dee1fb",
+                  "secondary-container": "#02655b",
+                  "on-tertiary-container": "#1c4f8f",
+                  "on-surface": "#dee1fb",
+                  "on-error": "#690005",
+                  "surface": "#0e1224",
+                  "on-primary": "#212c62",
+                  "outline": "#90909a",
+                  "primary": "#d8dbff",
+                  "surface-variant": "#303447",
+                  "inverse-primary": "#505b93",
+                  "surface-tint": "#bac3ff",
+                  "on-primary-fixed-variant": "#38437a"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "sm": "8px",
+                  "xs": "4px",
+                  "base": "4px",
+                  "gutter": "20px",
+                  "xl": "48px",
+                  "md": "16px",
+                  "margin": "32px",
+                  "lg": "24px"
+          },
+          "fontFamily": {
+                  "code-sm": ["JetBrains Mono"],
+                  "body-lg": ["JetBrains Mono"],
+                  "label-md": ["JetBrains Mono"],
+                  "headline-lg": ["JetBrains Mono"],
+                  "headline-md": ["JetBrains Mono"],
+                  "body-md": ["JetBrains Mono"]
+          },
+          "fontSize": {
+                  "code-sm": ["13px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                  "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                  "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                  "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                  "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #1a1f31; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #45464f; border-radius: 2px; }
+    .terminal-cursor::after { content: '_'; animation: blink 1s step-start infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- New Header Style from ~/lab -->
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-50">
+<div class="max-w-7xl mx-auto">
+<!-- Top Bar -->
+<div class="flex justify-between items-center px-gutter py-sm border-b border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="font-headline-md text-secondary font-bold tracking-tight">PORT-CLI v2.0.4</div>
+<div class="hidden md:flex items-center gap-sm px-sm py-1 bg-surface-container rounded border border-outline-variant/50">
+<span class="material-symbols-outlined text-[16px] text-primary">terminal</span>
+<span class="font-code-sm text-[11px] text-on-surface-variant uppercase tracking-widest">Status: active</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">~/home</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">~/lab</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">~/log</a>
+<a class="font-code-sm text-code-sm text-primary font-bold border-b border-primary" href="#">~/explore</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">~/connect</a>
+</nav>
+<div class="flex items-center gap-sm ml-md border-l border-outline-variant/30 pl-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">settings</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">power_settings_new</span>
+</div>
+</div>
+</div>
+<!-- Path Bar -->
+<div class="px-gutter py-xs bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-xs font-code-sm text-[11px]">
+<span class="text-outline">PATH:</span>
+<span class="text-secondary">/ROOT</span>
+<span class="text-outline">/</span>
+<span class="text-secondary">ASSETS</span>
+<span class="text-outline">/</span>
+<span class="text-primary font-bold">EXPLORE</span>
+</div>
+<div class="hidden sm:flex items-center gap-md font-code-sm text-[10px] text-outline">
+<span>LOC: 34.0522° N</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>SYS_LOAD: 12%</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-gutter py-xl">
+<!-- Technical Header Sequence (Refined Cold Terminal Style) -->
+<header class="mb-xl p-md border border-outline-variant bg-surface-container-lowest rounded-lg shadow-inner">
+<div class="flex items-center justify-between mb-sm border-b border-outline-variant/30 pb-xs">
+<div class="flex items-center gap-xs">
+<div class="w-2.5 h-2.5 rounded-full bg-error/70"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary/70"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary/70"></div>
+<span class="ml-sm font-code-sm text-[10px] text-outline tracking-widest uppercase">system_explorer.sh</span>
+</div>
+<div class="font-code-sm text-[10px] text-outline">SESSION_TOKEN: 0x7E2...A9</div>
+</div>
+<div class="font-code-sm text-code-sm text-secondary-fixed-dim">
+<span class="text-on-surface-variant">guest@portfolio:~$</span> cat mission.md
+        <div class="mt-sm text-on-surface leading-relaxed">
+<p class="mb-xs text-secondary/80">[INIT_SEQUENCE] :: LOADING_ASSETS...</p>
+<p class="mb-xs">Executing core creative directives...</p>
+<p class="terminal-cursor text-primary">Synthesizing passion, art, and intellectual curiosities</p>
+</div>
+</div>
+</header>
+<!-- Bento Grid Section -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg auto-rows-min">
+<!-- Primary Mission Statement -->
+<section class="md:col-span-8 p-lg bg-surface-container border border-outline-variant rounded-xl flex flex-col justify-center relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<h1 class="font-headline-lg text-headline-lg text-primary mb-md">THE ART OF HUMAN ANALOG</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-lg max-w-2xl">
+          Beyond the code and the terminal lies a space of raw creative output. My exploration is defined by the pursuit of classic storytelling—the intersection of literature, cinematic tension, and the sonic depth of vintage rock. This is the non-binary logic of inspiration.
+        </p>
+<div class="flex gap-md">
+<span class="px-md py-xs bg-secondary/10 border border-secondary/20 text-secondary font-code-sm text-code-sm rounded-full">CREATIVE_CORE</span>
+<span class="px-md py-xs bg-tertiary/10 border border-tertiary/20 text-tertiary font-code-sm text-code-sm rounded-full">ANALOG_ETHOS</span>
+</div>
+</section>
+<!-- Music Stack Card -->
+<section class="md:col-span-4 p-lg bg-surface-container-high border border-outline-variant rounded-xl flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">album</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">SONIC_INPUT</h2>
+</div>
+<div class="space-y-sm">
+<div class="p-sm bg-surface-container-low border border-outline-variant rounded flex items-center gap-md hover:bg-surface-container-highest transition-colors cursor-pointer group/item">
+<div class="w-10 h-10 bg-primary/10 border border-primary/20 rounded flex items-center justify-center font-bold text-primary group-hover/item:bg-primary/20 transition-colors">B</div>
+<div>
+<p class="font-bold text-on-surface">The Beatles</p>
+<p class="text-[11px] text-on-surface-variant">Melodic Complexity / Structural Innovation</p>
+</div>
+</div>
+<div class="p-sm bg-surface-container-low border border-outline-variant rounded flex items-center gap-md hover:bg-surface-container-highest transition-colors cursor-pointer group/item">
+<div class="w-10 h-10 bg-secondary/10 border border-secondary/20 rounded flex items-center justify-center font-bold text-secondary group-hover/item:bg-secondary/20 transition-colors">D</div>
+<div>
+<p class="font-bold text-on-surface">Bob Dylan</p>
+<p class="text-[11px] text-on-surface-variant">Lyrical Density / Cultural Commentary</p>
+</div>
+</div>
+<div class="p-sm bg-surface-container-low border border-outline-variant rounded flex items-center gap-md hover:bg-surface-container-highest transition-colors cursor-pointer group/item">
+<div class="w-10 h-10 bg-error/10 border border-error/20 rounded flex items-center justify-center font-bold text-error group-hover/item:bg-error/20 transition-colors">IM</div>
+<div>
+<p class="font-bold text-on-surface">Iron Maiden</p>
+<p class="text-[11px] text-on-surface-variant">Operatic Scale / Rhythmic Precision</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Film Cinema Card -->
+<section class="md:col-span-12 p-lg bg-surface-container-low border border-outline-variant rounded-xl">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<h2 class="font-headline-md text-headline-md text-secondary">CINEMATIC_REELS</h2>
+<p class="font-code-sm text-code-sm text-on-surface-variant mt-xs">Visual Narrative &amp; Directional Style</p>
+</div>
+<span class="font-code-sm text-code-sm text-outline hover:text-primary transition-colors cursor-pointer">VIEW_ALL_COLLECTION</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] bg-surface-container-highest rounded-lg mb-sm overflow-hidden relative border border-outline-variant group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A cinematic low-angle shot of a classic cinema marquee at night, bathed in red and teal neon light. The atmosphere is moody and noir-inspired, with deep shadows and soft rain-slicked pavement reflections. The visual style captures the high-contrast aesthetic of modern technical noir, consistent with a dark-mode professional UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo1gN8-hpgDGQaxpqv0sQNF68K174BukDO7fPT90yXumrA1c0Ssrjfh5vUEXLDqhEj2s5N9KUQQtBT5ZRdOnJL7TM_X0UK5N4x8Esktd9EnDPTYm554GYzNOTT9L7XO4luu44V6609zKTG0FZSgZohmvo92KPZTGNvOjRwtz0kV341BLT3PLlZ1DkJTOH3uWU9b3kdYHwqRxBUvb8FjbNXXR82CS6ChflT59zszh8OKIjwjIaxugklcSNP9mPPk_KJ5GtBz_xTTRw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-60"></div>
+</div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">Tarantino Collection</p>
+<p class="text-[12px] text-on-surface-variant">Non-linear Storytelling</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] bg-surface-container-highest rounded-lg mb-sm overflow-hidden relative border border-outline-variant group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A high-intensity, cinematic close-up of a pilot's helmet visor reflecting a bright sunset sky and cockpit instruments. The lighting is warm and dramatic, capturing the high-stakes energy of aviation. The style is crisp and photographic, with a professional cinematic color grade that feels both technical and adventurous." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQE7JBCxq_lK9DvzIPYdcTDYAkscIGP9xIMi3ublPmCdgOkVpWb_NSVYuZXbWdjOt7J1c3awNmkwieVtXm1hqTOnb1Uomy88eXQ1hr9xwv230eq0f3hTa6l1QJXkDGD2XhAGKd4wBm5ghFv6uJw5-zlGkFdbtv1xX4lde62U3qN6VkBSKPnhCV65hrogl94Wj_O-clUbrzSGNhhMDyNRt0sJ2L023WsoshTw1BfQu6t6Xmj8cKK1S0iceJkQUnOonCyouVPmbG0P4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-60"></div>
+</div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">Tom Cruise Series</p>
+<p class="text-[12px] text-on-surface-variant">Precision &amp; Performance</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] bg-surface-container-highest rounded-lg mb-sm overflow-hidden relative border border-outline-variant group-hover:border-primary/30 transition-all">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A dark and atmospheric interior of a traditional study with heavy wood paneling and a single pool of light from a green desk lamp hitting a stack of leather-bound books. The mood is solemn and powerful, evoking classic organized crime drama aesthetics. The lighting is low-key with high-fidelity textures and professional shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVJLU76oPXBSA51gr-_xLQcQaWJ8DEWRW6EAF-IqVPtTl25uRYWhSZ7LETlV5BiqVKdeH0RWPqJLYkE4ieS1u_EvJr2wUjcPXdhxYiMuc-PNtuuWGq4lg4BEnYDf_6z2RU29jymgXgfy3aHLOME7AxuRALNKx1U3HtCPc2E7SWOGbaAO49FUWGZKDxlAZWCYYXvtn6nIQ7Pi78jyeythbwGG3Jum_C_wJEHj7kaYVeiClwyqMX0v11P0u7ITE2RZB5LZO6hucQiqs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-60"></div>
+</div>
+<p class="font-bold text-on-surface group-hover:text-primary transition-colors">The Godfather</p>
+<p class="text-[12px] text-on-surface-variant">Heritage &amp; Hierarchy</p>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-[2/3] bg-surface-container-highest rounded-lg mb-sm overflow-hidden border border-primary/20 group-hover:border-primary/50 transition-all">
+<div class="w-full h-full flex flex-col items-center justify-center p-lg text-center bg-primary/5 group-hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-[48px] mb-md group-hover:scale-110 transition-transform">play_circle</span>
+<p class="font-code-sm text-code-sm text-on-surface">REWATCHING: <br/>A FEW GOOD MEN</p>
+</div>
+</div>
+<p class="font-bold text-on-surface">Active Screening</p>
+<p class="text-[12px] text-on-surface-variant">Dialogue Mastery</p>
+</div>
+</div>
+</section>
+<!-- Literary Grid Card -->
+<section class="md:col-span-7 p-lg bg-surface-container border border-outline-variant rounded-xl">
+<div class="flex items-center gap-sm mb-lg">
+<span class="material-symbols-outlined text-tertiary">menu_book</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">MANUSCRIPT_CACHE</h2>
+</div>
+<div class="flex flex-col gap-md">
+<div class="flex gap-lg p-md bg-surface-container-low rounded-lg border border-outline-variant hover:border-tertiary/50 transition-all group/lit">
+<div class="flex-shrink-0 w-1 bg-tertiary/30 group-hover/lit:bg-tertiary rounded-full transition-colors"></div>
+<div>
+<h3 class="font-bold text-on-surface">Brave New World &amp; 1984</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs italic">"The duality of societal control: through pleasure or through pain."</p>
+<div class="flex gap-sm mt-sm">
+<span class="text-[10px] px-sm py-[2px] bg-outline-variant/30 text-on-surface-variant rounded">DYSTOPIAN</span>
+<span class="text-[10px] px-sm py-[2px] bg-outline-variant/30 text-on-surface-variant rounded">PHILOSOPHY</span>
+</div>
+</div>
+</div>
+<div class="flex gap-lg p-md bg-surface-container-low rounded-lg border border-outline-variant hover:border-primary/50 transition-all group/lit">
+<div class="flex-shrink-0 w-1 bg-primary/30 group-hover/lit:bg-primary rounded-full transition-colors"></div>
+<div>
+<h3 class="font-bold text-on-surface">Dan Brown Anthology</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs italic">"Symbology as a bridge between the historical and the structural."</p>
+<div class="flex gap-sm mt-sm">
+<span class="text-[10px] px-sm py-[2px] bg-outline-variant/30 text-on-surface-variant rounded">MYSTERY</span>
+<span class="text-[10px] px-sm py-[2px] bg-outline-variant/30 text-on-surface-variant rounded">SYMBOLISM</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Passion Projects -->
+<section class="md:col-span-5 p-lg bg-surface-container-highest border border-outline-variant rounded-xl overflow-hidden relative">
+<div class="absolute -right-10 -bottom-10 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[200px] text-on-surface" style="font-variation-settings: 'FILL' 1;">palette</span>
+</div>
+<div class="relative z-10 h-full flex flex-col">
+<h2 class="font-headline-md text-headline-md text-primary mb-md">PASSION_ARTIFACTS</h2>
+<ul class="space-y-md font-body-md text-body-md text-on-surface flex-grow">
+<li class="flex items-start gap-sm group/artifact">
+<span class="text-secondary font-bold transition-transform group-hover/artifact:translate-x-1">01.</span>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors">Analog photography of brutalist architecture across Eastern Europe.</span>
+</li>
+<li class="flex items-start gap-sm group/artifact">
+<span class="text-secondary font-bold transition-transform group-hover/artifact:translate-x-1">02.</span>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors">Restoring vintage 1970s tube amplifiers for vinyl playback.</span>
+</li>
+<li class="flex items-start gap-sm group/artifact">
+<span class="text-secondary font-bold transition-transform group-hover/artifact:translate-x-1">03.</span>
+<span class="text-on-surface-variant group-hover:text-on-surface transition-colors">Curating a private library of first-edition dystopian fiction.</span>
+</li>
+</ul>
+<button class="mt-xl w-full py-md bg-primary text-on-primary font-bold rounded-lg hover:bg-primary/90 active:scale-[0.98] transition-all duration-150">
+            LOAD_GALLERY_MODULE
+          </button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer Navigation Shell -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant full-width py-md mt-xl">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter w-full max-w-7xl mx-auto opacity-80 gap-md">
+<div class="font-code-sm text-code-sm text-on-surface-variant flex items-center gap-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+SYS.STATUS: OPTIMAL | VER: 2.4.0-EXPLORE
+</div>
+<div class="flex gap-lg">
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">LOGS</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">UPTIME</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">ENCRYPT</a>
+</div>
+<div class="font-code-sm text-code-sm text-secondary">© 2024 ROOT_SHELL_EXPLORE</div>
+</div>
+</footer>
+</body></html>
